@@ -30,6 +30,30 @@ This lab adds object storage to your infrastructure:
 - Lifecycle management rules
 - Managed Identity access from VMs
 
+```mermaid
+graph TB
+    subgraph RG["Resource Group"]
+        subgraph VNet["VNet"]
+            VMSS["VM Scale Set"]
+        end
+        SA["Storage Account"]
+        subgraph Blob["Blob Containers"]
+            C1["app-data"]
+        end
+        LC["Lifecycle Rules\nHot to Cool to Archive"]
+    end
+
+    VMSS -->|Managed Identity| SA
+    SA --> Blob
+    LC -.->|manages tiers| C1
+
+    classDef new fill:#4CAF50,stroke:#2E7D32,color:#fff
+    classDef existing fill:#e0e0e0,stroke:#999,color:#333
+    class SA,C1,Blob,LC new
+    class VMSS existing
+```
+> **Green** = new in this lab | **Grey** = from previous labs
+
 ## Storage Account Configuration
 
 **Add to your `main.tf`:**

@@ -24,6 +24,57 @@ This lab series is designed as a progressive learning experience. Each lab build
 
 **Total Estimated Cost**: ~$75-120/month for complete infrastructure
 
+### Architecture Diagram
+
+```mermaid
+graph TB
+    Internet((Internet))
+
+    Internet -->|HTTP| LB
+    Internet -->|HTTPS| AppSvc
+    Internet -->|HTTPS| Func
+
+    subgraph AZ["Resource Group: azure-lab-rg"]
+        LB["Load Balancer\nLab 3"]
+
+        subgraph VNet["VNet 10.0.0.0/16 — Lab 1"]
+            subgraph pub["Public Subnets"]
+                VMSS["VM Scale Set\nLabs 2 & 4"]
+            end
+            subgraph priv["Private Subnets"]
+                MySQL[("MySQL Server\nLab 5")]
+            end
+            subgraph appsub["Integration Subnet"]
+                VNetInt["VNet Integration"]
+            end
+        end
+
+        AppSvc["App Service\nLab 9"]
+        Func["Azure Functions\nLab 10"]
+        KV["Key Vault\nLab 5"]
+        Blob["Blob Storage\nLab 6"]
+        Cosmos[("Cosmos DB\nLab 11")]
+        MI["Managed Identity & RBAC\nLab 7"]
+        Monitor["Azure Monitor\nLab 8"]
+        LA["Log Analytics\nLab 8"]
+        AI["App Insights\nLab 10"]
+    end
+
+    LB --> VMSS
+    VMSS --> MySQL
+    AppSvc --> VNetInt --> MySQL
+    Func --> Blob
+    Func --> Cosmos
+    AppSvc --> Cosmos
+    KV -.->|secrets| MySQL
+    MI -.->|auth| VMSS
+    MI -.->|auth| AppSvc
+    MI -.->|auth| Func
+    Monitor --> LA
+    AI --> Func
+    AI --> AppSvc
+```
+
 ## Quick Start Guide
 
 ### Prerequisites Checklist

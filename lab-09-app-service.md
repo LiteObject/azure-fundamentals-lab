@@ -30,6 +30,36 @@ This lab introduces PaaS compute alongside the existing IaaS infrastructure:
 - VNet Integration for private backend access
 - Deployment slots for staging/production swap
 
+```mermaid
+graph TB
+    Internet((Internet))
+
+    subgraph RG["Resource Group"]
+        ASP["App Service Plan\nB1 Linux"]
+        WebApp["Web App\nNode 20 LTS"]
+
+        subgraph VNet["VNet"]
+            subgraph IntSub["App Service Subnet\n10.0.20.0/24"]
+                VNetInt["VNet Integration"]
+            end
+            MySQL[("MySQL Server")]
+        end
+
+        LA["Log Analytics"]
+    end
+
+    Internet -->|HTTPS| WebApp
+    WebApp --> ASP
+    WebApp --> VNetInt -->|private access| MySQL
+    WebApp -->|diagnostics| LA
+
+    classDef new fill:#4CAF50,stroke:#2E7D32,color:#fff
+    classDef existing fill:#e0e0e0,stroke:#999,color:#333
+    class ASP,WebApp,VNetInt,IntSub new
+    class MySQL,LA existing
+```
+> **Green** = new in this lab | **Grey** = from previous labs
+
 ## Why PaaS?
 
 | Aspect | IaaS (VMs from Labs 2-4) | PaaS (App Service) |

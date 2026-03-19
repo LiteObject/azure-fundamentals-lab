@@ -31,6 +31,34 @@ This lab introduces serverless event-driven compute:
 - Integration with Blob Storage and database
 - Application Insights for monitoring
 
+```mermaid
+graph TB
+    Internet((Internet))
+    Timer((Timer))
+
+    subgraph RG["Resource Group"]
+        FuncApp["Function App\nFlex Consumption"]
+        FuncSA["Functions Storage"]
+        AI["Application Insights"]
+
+        Blob["Blob Storage"]
+        LA["Log Analytics"]
+    end
+
+    Internet -->|HTTP trigger| FuncApp
+    Timer -->|Timer trigger| FuncApp
+    Blob -->|Blob trigger| FuncApp
+    FuncApp --> FuncSA
+    AI -->|telemetry| FuncApp
+    FuncApp -->|diagnostics| LA
+
+    classDef new fill:#4CAF50,stroke:#2E7D32,color:#fff
+    classDef existing fill:#e0e0e0,stroke:#999,color:#333
+    class FuncApp,FuncSA,AI new
+    class Blob,LA existing
+```
+> **Green** = new in this lab | **Grey** = from previous labs
+
 ## When to Use What?
 
 | Service | Use Case | Pricing | Scaling |

@@ -30,6 +30,30 @@ This lab adds compute resources to your VNet:
 - Public IPs for external access
 - Apache web server with simple HTML pages
 
+```mermaid
+graph TB
+    Internet((Internet))
+
+    subgraph RG["Resource Group"]
+        subgraph VNet["VNet 10.0.0.0/16"]
+            subgraph Public["Public Subnets"]
+                VM1["VM 1\nApache"]
+                VM2["VM 2\nApache"]
+            end
+        end
+        NSG["NSG\nHTTP + SSH rules"]
+    end
+
+    Internet -->|SSH, HTTP| VM1
+    Internet -->|SSH, HTTP| VM2
+    NSG -.->|filters| VM1
+    NSG -.->|filters| VM2
+
+    classDef new fill:#4CAF50,stroke:#2E7D32,color:#fff
+    class VM1,VM2,NSG new
+```
+> **Green** = new in this lab
+
 ## Network Security Group Configuration
 
 **Add to your existing `main.tf`:**

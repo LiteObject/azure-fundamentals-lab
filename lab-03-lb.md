@@ -29,6 +29,34 @@ This lab adds load balancing to your infrastructure:
 - Health probes for automatic health detection
 - Load balancing rules for HTTP traffic
 
+```mermaid
+graph TB
+    Internet((Internet))
+
+    subgraph RG["Resource Group"]
+        LB["Load Balancer\n+ Public IP"]
+        HP["Health Probe\nHTTP :80"]
+        subgraph VNet["VNet"]
+            subgraph Public["Public Subnets"]
+                VM1["VM 1"]
+                VM2["VM 2"]
+            end
+        end
+    end
+
+    Internet -->|HTTP| LB
+    LB --> VM1
+    LB --> VM2
+    HP -.->|checks| VM1
+    HP -.->|checks| VM2
+
+    classDef new fill:#4CAF50,stroke:#2E7D32,color:#fff
+    classDef existing fill:#e0e0e0,stroke:#999,color:#333
+    class LB,HP new
+    class VM1,VM2 existing
+```
+> **Green** = new in this lab | **Grey** = from previous labs
+
 ## Load Balancer Public IP
 
 **Add to your existing `main.tf`:**

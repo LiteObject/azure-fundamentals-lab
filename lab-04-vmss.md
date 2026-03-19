@@ -29,6 +29,31 @@ This lab replaces standalone VMs with a VM Scale Set:
 - Integration with existing Load Balancer
 - Automatic instance replacement if unhealthy
 
+```mermaid
+graph TB
+    Internet((Internet))
+
+    subgraph RG["Resource Group"]
+        LB["Load Balancer"]
+        subgraph VNet["VNet"]
+            subgraph Public["Public Subnets"]
+                VMSS["VM Scale Set\n2 — 6 instances"]
+            end
+        end
+        AS["Autoscale Rules\nCPU > 70% scale out\nCPU < 30% scale in"]
+    end
+
+    Internet -->|HTTP| LB
+    LB --> VMSS
+    AS -.->|scales| VMSS
+
+    classDef new fill:#4CAF50,stroke:#2E7D32,color:#fff
+    classDef existing fill:#e0e0e0,stroke:#999,color:#333
+    class VMSS,AS new
+    class LB existing
+```
+> **Green** = new in this lab | **Grey** = from previous labs
+
 ## VM Scale Set Configuration
 
 **First, comment out or remove the standalone VMs in `main.tf`:**

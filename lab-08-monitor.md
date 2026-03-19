@@ -30,6 +30,38 @@ This lab adds comprehensive monitoring across your entire infrastructure:
 - Action Groups for notification routing
 - Dashboard for at-a-glance visibility
 
+```mermaid
+graph TB
+    subgraph RG["Resource Group"]
+        subgraph Monitoring["Azure Monitor"]
+            Metrics["Metrics"]
+            Alerts["Alert Rules\nCPU > 80%"]
+            AG["Action Group\nEmail notifications"]
+            Dash["Dashboard"]
+        end
+
+        LA["Log Analytics\nWorkspace"]
+
+        VMSS["VM Scale Set"]
+        LB["Load Balancer"]
+        MySQL[("MySQL Server")]
+        SA["Storage Account"]
+    end
+
+    VMSS -->|diagnostics| LA
+    LB -->|diagnostics| LA
+    MySQL -->|diagnostics| LA
+    SA -->|diagnostics| LA
+    Metrics --> Alerts --> AG
+    Metrics --> Dash
+
+    classDef new fill:#4CAF50,stroke:#2E7D32,color:#fff
+    classDef existing fill:#e0e0e0,stroke:#999,color:#333
+    class Metrics,Alerts,AG,Dash,LA new
+    class VMSS,LB,MySQL,SA existing
+```
+> **Green** = new in this lab | **Grey** = from previous labs
+
 ## Log Analytics Workspace
 
 **Add to your `main.tf`:**

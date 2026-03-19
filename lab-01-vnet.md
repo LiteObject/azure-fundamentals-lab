@@ -19,6 +19,22 @@ This lab creates a foundational VNet infrastructure with:
 - 2 Private subnets for backend services
 - Foundation for future Network Security Groups
 
+```mermaid
+graph TB
+    subgraph RG["Resource Group: azure-lab-rg"]
+        subgraph VNet["VNet: 10.0.0.0/16"]
+            subgraph Public["Public Subnets"]
+                PS1["public-1\n10.0.1.0/24"]
+                PS2["public-2\n10.0.2.0/24"]
+            end
+            subgraph Private["Private Subnets"]
+                PR1["private-1\n10.0.10.0/24"]
+                PR2["private-2\n10.0.11.0/24"]
+            end
+        end
+    end
+```
+
 ## Prerequisites
 - Completed Azure CLI and Terraform setup from main README
 - Basic understanding of networking concepts

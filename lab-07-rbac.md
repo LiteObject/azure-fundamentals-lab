@@ -29,6 +29,40 @@ This lab adds comprehensive identity and access management:
 - Custom role definitions for application-specific needs
 - Activity Log configuration for audit trails
 
+```mermaid
+graph TB
+    subgraph RG["Resource Group"]
+        subgraph IAM["Identity & Access Management"]
+            AppID["App Identity"]
+            OpsID["Ops Identity"]
+            CR["Custom Role"]
+        end
+
+        VMSS["VM Scale Set"]
+        SA["Blob Storage"]
+        KV["Key Vault"]
+        MySQL[("MySQL Server")]
+
+        subgraph Audit["Audit Trail"]
+            AL["Activity Log"]
+            LA["Log Analytics"]
+        end
+    end
+
+    AppID -->|Storage Blob Data Contributor| SA
+    AppID -->|Key Vault Secrets User| KV
+    OpsID -->|Reader| RG
+    CR -->|custom permissions| RG
+    AppID -.->|assigned to| VMSS
+    AL --> LA
+
+    classDef new fill:#4CAF50,stroke:#2E7D32,color:#fff
+    classDef existing fill:#e0e0e0,stroke:#999,color:#333
+    class AppID,OpsID,CR,AL,LA new
+    class VMSS,SA,KV,MySQL existing
+```
+> **Green** = new in this lab | **Grey** = from previous labs
+
 ## Managed Identities
 
 **Add to your `main.tf`:**

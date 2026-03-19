@@ -30,6 +30,32 @@ This lab adds a managed database to your infrastructure:
 - Database server firewall rules
 - Secrets stored in Azure Key Vault
 
+```mermaid
+graph TB
+    subgraph RG["Resource Group"]
+        subgraph VNet["VNet 10.0.0.0/16"]
+            subgraph Public["Public Subnets"]
+                VMSS["VM Scale Set"]
+            end
+            subgraph DBSub["Database Subnet\n10.0.20.0/24"]
+                MySQL[("MySQL Flexible Server\nB_Standard_B1s")]
+            end
+        end
+        KV["Key Vault\nDB credentials"]
+        DNS["Private DNS Zone\nmysql.database.azure.com"]
+    end
+
+    VMSS --> MySQL
+    DNS -.->|resolves| MySQL
+    KV -.->|stores secrets for| MySQL
+
+    classDef new fill:#4CAF50,stroke:#2E7D32,color:#fff
+    classDef existing fill:#e0e0e0,stroke:#999,color:#333
+    class MySQL,DBSub,KV,DNS new
+    class VMSS existing
+```
+> **Green** = new in this lab | **Grey** = from previous labs
+
 ## Database Subnet Configuration
 
 **Add a dedicated database subnet to your `main.tf`:**

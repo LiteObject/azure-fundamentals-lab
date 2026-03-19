@@ -31,6 +31,35 @@ This lab adds a globally-capable NoSQL database:
 - Private endpoint for VNet connectivity
 - Diagnostic settings for monitoring
 
+```mermaid
+graph TB
+    subgraph RG["Resource Group"]
+        Cosmos[("Cosmos DB Account\nNoSQL API, Serverless")]
+
+        subgraph DB["Database: azure-lab-db"]
+            Users["Container: users\nPartition: /userId"]
+            Events["Container: events\nPartition: /eventType\nTTL: 30 days"]
+        end
+
+        AppSvc["App Service"]
+        Func["Azure Functions"]
+        MI["Managed Identity"]
+        LA["Log Analytics"]
+    end
+
+    Cosmos --> DB
+    AppSvc --> Cosmos
+    Func --> Cosmos
+    MI -->|RBAC: Data Contributor| Cosmos
+    Cosmos -->|diagnostics| LA
+
+    classDef new fill:#4CAF50,stroke:#2E7D32,color:#fff
+    classDef existing fill:#e0e0e0,stroke:#999,color:#333
+    class Cosmos,DB,Users,Events new
+    class AppSvc,Func,MI,LA existing
+```
+> **Green** = new in this lab | **Grey** = from previous labs
+
 ## When to Use Which Database?
 
 | Database | Type | Use Case | Azure Service |
